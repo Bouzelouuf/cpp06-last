@@ -35,21 +35,21 @@ static void convertFromChar(const std::string &input)
 		std::cout << "double: " << static_cast<double>(c) << ".0" << std::endl;
 	}
 	else
-		std::cout << "Non displayable" << std::endl;
+		std::cout << "char: Non displayable" << std::endl;
 }
 
 static void convertFromInt(const std::string &input)
 {
 	long l = std::atol(input.c_str());
 
-	if (l < 0 || l > 127)
+	if (l < 0 || l > 255)
 		std::cout << "char: impossible" << std::endl;
 	else
 	{
 		if (isprint(l))
 			std::cout << "char: '" << static_cast<char>(l) << "'" << std::endl;
 		else
-			std::cout << "char: Non Displayable" << std::endl;
+			std::cout << "char: Non displayable" << std::endl;
 	}
 	if (l < INT_MIN || l > INT_MAX)
 		std::cout << "int: impossible" << std::endl;
@@ -88,13 +88,16 @@ static void convertFromFloat(const std::string& input)
 		return;
 	}
 	f = static_cast<float>(std::atof(input.c_str()));
-	if (f < 0 || f > 127)
+	if (f < 0 || f > 255)
 		std::cout << "char: impossible" << std::endl;
 	else if (!isprint(static_cast<char>(f)))
 		std::cout << "char: Non displayable" << std::endl;
 	else
 		std::cout << "char: '" << static_cast<char>(f) << "'" << std::endl;
-
+	if (f > INT_MAX || f < INT_MIN)
+		std::cout << "int: impossible" << std::endl;
+	else
+		std::cout << "int: " << static_cast<int>(f) << std::endl;
 	std::cout << "float: " << f;
 	if (f == static_cast<int>(f))
 		std::cout << ".0";
@@ -137,7 +140,7 @@ static void convertFromDouble(const std::string &input)
 	
 	d = std::atof(input.c_str());
 	
-	if (d < 0 || d > 127 || d != static_cast<int>(d))
+	if (d < 0 || d > 255)
 		std::cout << "char: impossible" << std::endl;
 	else if (!isprint(static_cast<char>(d)))
 		std::cout << "char: Non displayable" << std::endl;
@@ -162,9 +165,9 @@ static void convertFromDouble(const std::string &input)
 
 void ScalarConverter::convert(const std::string& input)
 {
-	std::cout << "Converting: " << input << std::endl;
+	//std::cout << "Converting: " << input << std::endl;
 	Type type = isWhat(input);
-	std::cout << "Detected type: " << type << std::endl;
+	//std::cout << "Detected type: " << type << std::endl;
 	switch(type)
 	{
 		case INVALID:
