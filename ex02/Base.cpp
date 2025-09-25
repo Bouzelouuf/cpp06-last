@@ -3,9 +3,11 @@
 #include <cstdlib>
 #include <ctime>
 
+Base::~Base() {}
+
 Base* generate()
 {
-    // Base baseRandom;
+    std::srand(std::time(0));
     int randValue = rand() % 3;
     if (randValue == 0)
         return (new A);
